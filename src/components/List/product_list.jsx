@@ -1,4 +1,4 @@
-import Product_card from "../product_card/product_card";
+import Product_card from "../product_card/Product_card";
 import styles from "./Product_list.module.scss";
 
 export default function Product_list({products}){
