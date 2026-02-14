@@ -1,0 +1,26 @@
+.card{
+    border: 1px solid #ddd;
+    padding:16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.image{
+    height:160px;
+    object-fit: cover;
+    margin:0 auto;
+}
+
+.title{
+    font-size: 14px;
+    font-weight:600;
+    margin-top: 8px;
+}
+
+.price{
+    color:green;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
