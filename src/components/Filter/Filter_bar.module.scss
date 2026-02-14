@@ -1,6 +1,7 @@
 .filter_bar{
     display: flex;
-    gap:12px;
+    flex-direction: column;
+    gap:15px;
     margin:20px 0;
 }
 
@@ -15,5 +16,22 @@
 .active{
     background: rgb(68, 68, 68);
     color:white;
+}
 
+.categories{
+    display: flex;
+    gap:10px;
+    flex-wrap: wrap;
+}
+
+.filter_price{
+    display: flex;
+    gap:10px;
+
+    input{
+        padding:5px;
+        border:1px solid #ccc;
+        border-radius: 6px;
+        width:100px;
+    }
 }
