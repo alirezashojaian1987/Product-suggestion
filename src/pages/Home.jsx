@@ -1,12 +1,16 @@
 import { useEffect,useState } from "react";
-import Product_list from "../components/List/Product_list"
-import Filter_bar from "../components/Filter/Filter_bar"
+import Product_list from "../components/List/Product_list";
+import Filter_bar from "../components/Filter/Filter_bar";
+import Search_bar from "../components/Search_bar/Search_bar";
+import useDebounce from "../hooks/use_debounce";
 
 export default function Home(){
     const [products,set_products]=useState([]);
     const [selected_category,set_sel_cat]=useState("all");
     const [min_price,set_min]=useState(0);
     const [max_price,set_max]=useState(1000);
+    const [search,set_search]=useState("");
+
     useEffect(()=>{
         fetch("https://fakestoreapi.com/products")
             .then((res)=>res.json())
@@ -18,18 +22,26 @@ export default function Home(){
     },[]);
 
     const categories=["all",...new Set(products.map(p=>p.category))];
+    const deb_search=useDebounce(search,500);
     const filtered_products=products.filter((product)=>{
         const match_cat=selected_category==="all" || product.category===selected_category;
 
         const match_price=product.price>=min_price && product.price<=max_price;
 
-        return match_cat && match_price;
+        const match_search=product.title.toLowerCase().includes(deb_search.toLowerCase());
+
+        return match_cat && match_price && match_search;
     });
     
     return(
         <div>
             <h1 className="text-2xl font-bold">Products suggestion</h1>
             <p>Total products:{filtered_products.length}</p>
+
+            <Search_bar
+                search={search}
+                set_search={set_search}
+            />
 
             <Filter_bar
                 categories={categories}
