@@ -4,37 +4,59 @@
     border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.1);
     text-align: center;
-}
 
-.image{
-    height:160px;
-    object-fit: cover;
-    margin:0 auto;
-}
+    .image{
+        height:160px;
+        object-fit: cover;
+        margin:0 auto;
+    }
 
-.title{
-    font-size: 14px;
-    font-weight:600;
-    margin-top: 8px;
-}
+    .title{
+        font-size: 14px;
+        font-weight:600;
+        margin-top: 8px;
+    }
 
-.price{
-    color:green;
-    font-weight: bold;
-    margin-top: 4px;
-}
+    .price{
+        color:green;
+        font-weight: bold;
+        margin-top: 4px;
+    }
 
-.button{
-    margin-bottom: 5px;
-    margin-top: 10px;
-    padding:8px 12px;
-    background: rgb(17, 214, 99);
-    color:white;
-    border:1px solid transparent;
-    border-radius: 5px;
-    cursor: pointer;
-}
+    .button{
+        margin-bottom: 5px;
+        margin-top: 10px;
+        padding:8px 12px;
+        background: rgb(17, 214, 99);
+        color:white;
+        border:1px solid transparent;
+        border-radius: 5px;
+        cursor: pointer;
+    }
 
-.button:hover{
-    background: greenyellow;
+    .button:hover{
+        background:rgba(9, 255, 0, 0.74);
+        transition: 0.3s ease-in-out;
+    }
+
+    @media(max-width: 770px){
+        padding:12px;
+
+        .image{
+            height:120px;
+        }
+
+        .title{
+            font-size:12px;
+        }
+
+        .price{
+            font-size: 12px;
+        }
+
+        .button{
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+    }
 }

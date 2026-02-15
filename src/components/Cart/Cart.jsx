@@ -17,8 +17,8 @@ export default function Cart({cart,add_to_cart,remove_from_cart}){
                     </div>
 
                     <div className={styles.actions}>
-                        <button onClick={()=>add_to_cart(item)}>+</button>
-                        <button onClick={()=>remove_from_cart(item.id)}>-</button>
+                        <button onClick={()=>add_to_cart(item)} className={styles.add_btn}>+</button>
+                        <button onClick={()=>remove_from_cart(item.id)} className={styles.rmv_btn}>-</button>
                     </div>
                 </div>
             ))}

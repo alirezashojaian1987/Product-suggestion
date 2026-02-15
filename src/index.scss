@@ -1,3 +1,5 @@
+$primary:rgb(17,214,99);
+
 *{
   margin:0;
   padding:0;
@@ -5,4 +7,22 @@
 
 body{
   font-family: sans-serif;
+}
+
+.header_bar{
+  background-color: $primary;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding:5px;
+  gap:5px;
+
+  p,h1{
+    color:white;
+    font-weight: bold;
+  }
+}
+
+.container{
+  padding:8px 20px;
 }

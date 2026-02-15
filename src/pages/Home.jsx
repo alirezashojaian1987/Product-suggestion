@@ -53,34 +53,38 @@ export default function Home(){
     
     return(
         <div>
-            <h1 className="text-2xl font-bold">Products suggestion</h1>
-            <p>Total products:{filtered_products.length}</p>
+            <div className="header_bar">
+                <h1>Products suggestion</h1>
+                <p>Total products:{filtered_products.length}</p>
+            </div>
 
-            <Search_bar
-                search={search}
-                set_search={set_search}
-            />
+            <div className="container">
+                <Search_bar
+                    search={search}
+                    set_search={set_search}
+                />
 
-            <Filter_bar
-                categories={categories}
-                selected_category={selected_category}
-                set_sel_cat={set_sel_cat}
-                min_price={min_price}
-                set_min={set_min}
-                max_price={max_price}
-                set_max={set_max}
-            />
+                <Filter_bar
+                    categories={categories}
+                    selected_category={selected_category}
+                    set_sel_cat={set_sel_cat}
+                    min_price={min_price}
+                    set_min={set_min}
+                    max_price={max_price}
+                    set_max={set_max}
+                />
 
-            <Product_list
-                products={filtered_products}
-                add_to_cart={add_to_cart}
-            />
+                <Product_list
+                    products={filtered_products}
+                    add_to_cart={add_to_cart}
+                />
 
-            <Cart
-                cart={cart}
-                add_to_cart={add_to_cart}
-                remove_from_cart={remove_from_cart}
-            />
+                <Cart
+                    cart={cart}
+                    add_to_cart={add_to_cart}
+                    remove_from_cart={remove_from_cart}
+                />
+            </div>
         </div>
     );
 }
