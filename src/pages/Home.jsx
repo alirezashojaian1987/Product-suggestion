@@ -10,6 +10,7 @@ export default function Home(){
     const [min_price,set_min]=useState(0);
     const [max_price,set_max]=useState(1000);
     const [search,set_search]=useState("");
+    const [cart,set_cart]=useState([]);
 
     useEffect(()=>{
         fetch("https://fakestoreapi.com/products")
@@ -32,6 +33,22 @@ export default function Home(){
 
         return match_cat && match_price && match_search;
     });
+
+    const add_to_cart=(product)=>{
+        set_cart((prev_cart)=>{
+            const existing=prev_cart.find(item=>item.id===product.id);
+            if (existing){
+                return prev_cart.map(item=>item.id===product.id?{...item,quantity:item.quantity+1}:item);
+            }
+
+            return [...prev_cart,{...product,quantity:1}];
+        });
+    }
+
+    const remove_from_cart=(id)=>{
+            set_cart((prev_cart)=>prev_cart.map(item=>item.id===id?{...item,quantity:item.quantity-1}:item).filter(item=>item.quantity>0)
+        );
+    };
     
     return(
         <div>
@@ -53,7 +70,10 @@ export default function Home(){
                 set_max={set_max}
             />
 
-            <Product_list products={filtered_products}/>
+            <Product_list
+                products={filtered_products}
+                add_to_cart={add_to_cart}
+            />
         </div>
     );
 }

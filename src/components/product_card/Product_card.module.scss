@@ -24,3 +24,17 @@
     margin-top: 4px;
 }
 
+.button{
+    margin-bottom: 5px;
+    margin-top: 10px;
+    padding:8px 12px;
+    background: rgb(17, 214, 99);
+    color:white;
+    border:1px solid transparent;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.button:hover{
+    background: greenyellow;
+}
