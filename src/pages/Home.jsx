@@ -2,6 +2,7 @@ import { useEffect,useState } from "react";
 import Product_list from "../components/List/Product_list";
 import Filter_bar from "../components/Filter/Filter_bar";
 import Search_bar from "../components/Search_bar/Search_bar";
+import Cart from "../components/Cart/Cart";
 import useDebounce from "../hooks/use_debounce";
 
 export default function Home(){
@@ -73,6 +74,12 @@ export default function Home(){
             <Product_list
                 products={filtered_products}
                 add_to_cart={add_to_cart}
+            />
+
+            <Cart
+                cart={cart}
+                add_to_cart={add_to_cart}
+                remove_from_cart={remove_from_cart}
             />
         </div>
     );

@@ -1,0 +1,47 @@
+.cart{
+    border:1px solid #ddd;
+    border-radius:10px;
+    background:#f4f4f4;
+    padding:20px;
+    margin-top: 40px;
+}
+
+.heading{
+    margin-bottom:15;
+}
+
+.empty{
+    color:gray;
+}
+
+.item{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding:10px 0;
+    border-bottom:1px solid #ccc;
+}
+
+.title{
+    font-weight: bold;
+}
+
+.actions button{
+    background: black;
+    border:none;
+    padding:5px 10px;
+    margin-left:5px;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.actions button:hover{
+    background: #333;
+}
+
+.total{
+    margin-top:15px;
+    text-align:right;
+    font-size:18px;
+}
